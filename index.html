@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .clock {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            background: url("clock.png");
+            background-size: cover;
+            background-position: center;
+            border-radius: 50%;
+            box-shadow:
+                0 0 30px rgba(255, 255, 255, 0.1),
+                0 0 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .dot {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: rgb(255, 255, 255);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .hour,
+        .min,
+        .sec {
+            position: absolute;
+            left: 50%;
+            bottom: 50%;
+            transform-origin: bottom center;
+            border-radius: 10px;
+        }
+
+        .hour {
+            width: 8px;
+            height: 90px;
+            background: #ffffff;
+            margin-left: -4px;
+        }
+
+        .min {
+            width: 6px;
+            height: 120px;
+            background: #38bdf8;
+            margin-left: -3px;
+        }
+
+        .sec {
+            width: 3px;
+            height: 140px;
+            background: #22c55e;
+            margin-left: -1.5px;
+        }
+
+        .clock1 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            font-size: 4rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+        }
+
+        .clock1 p {
+            margin-bottom: 8px;
+        }
+
+        .hour1,
+        .min1,
+        .sec1 {
+            min-width: 80px;
+            text-align: center;
+        }
+
+
+        /* for Mobile */
+        @media (max-width: 600px) {
+            .clock {
+                width: 300px;
+                height: 300px;
+            }
+
+            .clock1 {
+                font-size: 2.5rem;
+                padding: 10px 20px;
+            }
+
+            .hour1,
+            .min1,
+            .sec1 {
+                min-width: 50px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="clock">
+
+        <div class="dot"></div>
+        <div class="sec"></div>
+        <div class="min"></div>
+        <div class="hour"></div>
+
+    </div>
+
+    <div class="clock1">
+        <div class="hour1"></div>
+        <p>:</p>
+        <div class="min1"></div>
+        <p>:</p>
+        <div class="sec1"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
